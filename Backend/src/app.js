@@ -12,14 +12,21 @@ import errorMiddleware from './middleware/errorMiddleware.js';
 
 const app = express();
 
-const allowedOrigins = (
-  process.env.CLIENT_URLS ||
-  process.env.CLIENT_URL ||
-  'http://localhost:5173'
-)
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const DEV_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173'];
+
+const allowedOrigins = [
+  ...new Set([
+    ...(
+      process.env.CLIENT_URLS ||
+      process.env.CLIENT_URL ||
+      'http://localhost:5173'
+    )
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+    ...DEV_ORIGINS,
+  ]),
+];
 
 app.use(express.json());
 app.use(cookieParser());

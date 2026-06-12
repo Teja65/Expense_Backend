@@ -108,7 +108,19 @@
     "remove": "Remove notification"
   },
   "profile": {
-    "imageAlt": "Profile"
+    "imageAlt": "Profile photo",
+    "title": "Profile",
+    "description": "Your account details and spending overview",
+    "accountLabel": "Your Account",
+    "quickActions": "Quick Actions",
+    "viewDashboard": "View Dashboard",
+    "manageExpenses": "Manage Expenses",
+    "stats": {
+      "totalSpent": "Total Spent",
+      "transactions": "Transactions",
+      "topCategory": "Top Category",
+      "noCategory": "No data"
+    }
   },
   "theme": {
     "switchToLight": "Switch to light mode",
