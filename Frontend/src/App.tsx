@@ -27,6 +27,12 @@ function AuthListener() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       try {
+        if (!firebaseUser) {
+          store.dispatch(clearExpenses());
+          store.dispatch(clearUser());
+          return;
+        }
+
         const user = await getProfile();
 
         store.dispatch(setUser(user));
